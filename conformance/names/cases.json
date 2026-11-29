@@ -1,0 +1,174 @@
+[
+  {
+    "field": "database_url",
+    "variable": "DATABASE_URL"
+  },
+  {
+    "field": "debug",
+    "variable": "DEBUG"
+  },
+  {
+    "field": "DEBUG",
+    "variable": "DEBUG"
+  },
+  {
+    "field": "DATABASE_URL",
+    "variable": "DATABASE_URL"
+  },
+  {
+    "field": "databaseUrl",
+    "variable": "DATABASE_URL"
+  },
+  {
+    "field": "DatabaseURL",
+    "variable": "DATABASE_URL"
+  },
+  {
+    "field": "DatabaseUrl",
+    "variable": "DATABASE_URL"
+  },
+  {
+    "field": "myAPIKey",
+    "variable": "MY_API_KEY"
+  },
+  {
+    "field": "openaiApiKey",
+    "variable": "OPENAI_API_KEY"
+  },
+  {
+    "field": "HTTPPort",
+    "variable": "HTTP_PORT"
+  },
+  {
+    "field": "httpPort",
+    "variable": "HTTP_PORT"
+  },
+  {
+    "field": "s3Bucket",
+    "variable": "S3_BUCKET"
+  },
+  {
+    "field": "s3_bucket",
+    "variable": "S3_BUCKET"
+  },
+  {
+    "field": "port8080",
+    "variable": "PORT8080"
+  },
+  {
+    "field": "oauth2Token",
+    "variable": "OAUTH2_TOKEN"
+  },
+  {
+    "field": "a_b__c",
+    "variable": "A_B_C"
+  },
+  {
+    "field": "_private",
+    "variable": "PRIVATE"
+  },
+  {
+    "field": "kebab-case-name",
+    "variable": "KEBAB_CASE_NAME"
+  },
+  {
+    "field": "x",
+    "variable": "X"
+  },
+  {
+    "field": "ID",
+    "variable": "ID"
+  },
+  {
+    "field": "userID",
+    "variable": "USER_ID"
+  },
+  {
+    "field": "redisURL2",
+    "variable": "REDIS_URL2"
+  },
+  {
+    "field": "Mixed_caseName",
+    "variable": "MIXED_CASE_NAME"
+  },
+  {
+    "field": "http2Server",
+    "variable": "HTTP2_SERVER"
+  },
+  {
+    "field": "v2",
+    "variable": "V2"
+  },
+  {
+    "field": "V2",
+    "variable": "V2"
+  },
+  {
+    "field": "A1B2",
+    "variable": "A1_B2"
+  },
+  {
+    "field": "ABCdef",
+    "variable": "AB_CDEF"
+  },
+  {
+    "field": "aB",
+    "variable": "A_B"
+  },
+  {
+    "field": "aBC",
+    "variable": "A_BC"
+  },
+  {
+    "field": "IPv6Address",
+    "variable": "I_PV6_ADDRESS"
+  },
+  {
+    "field": "--a--b_",
+    "variable": "A_B"
+  },
+  {
+    "field": "getHTTPSUrl",
+    "variable": "GET_HTTPS_URL"
+  },
+  {
+    "field": "JSONData",
+    "variable": "JSON_DATA"
+  },
+  {
+    "field": "x1y",
+    "variable": "X1Y"
+  },
+  {
+    "field": "X1Y",
+    "variable": "X1_Y"
+  },
+  {
+    "field": "already_UPPER_Case",
+    "variable": "ALREADY_UPPER_CASE"
+  },
+  {
+    "field": "aws_s3-bucketName",
+    "variable": "AWS_S3_BUCKET_NAME"
+  },
+  {
+    "field": "Token",
+    "variable": "TOKEN"
+  },
+  {
+    "field": "apiV2URL",
+    "variable": "API_V2_URL"
+  },
+  {
+    "field": "a",
+    "variable": "A"
+  },
+  {
+    "field": "_",
+    "variable": ""
+  },
+  {
+    "field": "camelCase_with_snake",
+    "variable": "CAMEL_CASE_WITH_SNAKE"
+  }
+]

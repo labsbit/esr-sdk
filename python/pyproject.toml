@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esr-client-sdk"
+version = "1.0.0"
+description = "env-plane settings: typed configuration and secrets from the local esr agent"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+license = "MIT"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Source = "https://github.com/labsbit/esr-sdk"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["esr"]
+
+[tool.setuptools.package-data]
+esr = ["py.typed"]

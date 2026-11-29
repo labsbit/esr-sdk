@@ -1,0 +1,1785 @@
+[
+  {
+    "name": "str: \"hello\"",
+    "type": "str",
+    "input": "hello",
+    "expect": {
+      "value": "hello"
+    }
+  },
+  {
+    "name": "str: \"  padded  \"",
+    "type": "str",
+    "input": "  padded  ",
+    "expect": {
+      "value": "  padded  "
+    }
+  },
+  {
+    "name": "str: \"\"",
+    "type": "str",
+    "input": "",
+    "expect": {
+      "value": ""
+    }
+  },
+  {
+    "name": "int: \"42\"",
+    "type": "int",
+    "input": "42",
+    "expect": {
+      "value": 42
+    }
+  },
+  {
+    "name": "int: \"-7\"",
+    "type": "int",
+    "input": "-7",
+    "expect": {
+      "value": -7
+    }
+  },
+  {
+    "name": "int: \"+7\"",
+    "type": "int",
+    "input": "+7",
+    "expect": {
+      "value": 7
+    }
+  },
+  {
+    "name": "int: \" 12\\n\"",
+    "type": "int",
+    "input": " 12\n",
+    "expect": {
+      "value": 12
+    }
+  },
+  {
+    "name": "int: \"007\"",
+    "type": "int",
+    "input": "007",
+    "expect": {
+      "value": 7
+    }
+  },
+  {
+    "name": "int: \"0\"",
+    "type": "int",
+    "input": "0",
+    "expect": {
+      "value": 0
+    }
+  },
+  {
+    "name": "int: \"9007199254740991\"",
+    "type": "int",
+    "input": "9007199254740991",
+    "expect": {
+      "value": 9007199254740991
+    }
+  },
+  {
+    "name": "int: \"-9007199254740991\"",
+    "type": "int",
+    "input": "-9007199254740991",
+    "expect": {
+      "value": -9007199254740991
+    }
+  },
+  {
+    "name": "int: \"\"",
+    "type": "int",
+    "input": "",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"1.0\"",
+    "type": "int",
+    "input": "1.0",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"1e3\"",
+    "type": "int",
+    "input": "1e3",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"1_000\"",
+    "type": "int",
+    "input": "1_000",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"0x10\"",
+    "type": "int",
+    "input": "0x10",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"12abc\"",
+    "type": "int",
+    "input": "12abc",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"１２\"",
+    "type": "int",
+    "input": "１２",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"99999999999999999999\"",
+    "type": "int",
+    "input": "99999999999999999999",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"- 1\"",
+    "type": "int",
+    "input": "- 1",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"1.5\"",
+    "type": "float",
+    "input": "1.5",
+    "expect": {
+      "value": 1.5
+    }
+  },
+  {
+    "name": "float: \"-0.25\"",
+    "type": "float",
+    "input": "-0.25",
+    "expect": {
+      "value": -0.25
+    }
+  },
+  {
+    "name": "float: \"3\"",
+    "type": "float",
+    "input": "3",
+    "expect": {
+      "value": 3.0
+    }
+  },
+  {
+    "name": "float: \"1e3\"",
+    "type": "float",
+    "input": "1e3",
+    "expect": {
+      "value": 1000.0
+    }
+  },
+  {
+    "name": "float: \"1.5E-2\"",
+    "type": "float",
+    "input": "1.5E-2",
+    "expect": {
+      "value": 0.015
+    }
+  },
+  {
+    "name": "float: \".5\"",
+    "type": "float",
+    "input": ".5",
+    "expect": {
+      "value": 0.5
+    }
+  },
+  {
+    "name": "float: \"5.\"",
+    "type": "float",
+    "input": "5.",
+    "expect": {
+      "value": 5.0
+    }
+  },
+  {
+    "name": "float: \" 2.5 \"",
+    "type": "float",
+    "input": " 2.5 ",
+    "expect": {
+      "value": 2.5
+    }
+  },
+  {
+    "name": "float: \"\"",
+    "type": "float",
+    "input": "",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"nan\"",
+    "type": "float",
+    "input": "nan",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"inf\"",
+    "type": "float",
+    "input": "inf",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"-Infinity\"",
+    "type": "float",
+    "input": "-Infinity",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"1e999\"",
+    "type": "float",
+    "input": "1e999",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"1,5\"",
+    "type": "float",
+    "input": "1,5",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"0x1p3\"",
+    "type": "float",
+    "input": "0x1p3",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \".\"",
+    "type": "float",
+    "input": ".",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"1e\"",
+    "type": "float",
+    "input": "1e",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"true\"",
+    "type": "bool",
+    "input": "true",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"TRUE\"",
+    "type": "bool",
+    "input": "TRUE",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"True\"",
+    "type": "bool",
+    "input": "True",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"1\"",
+    "type": "bool",
+    "input": "1",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"t\"",
+    "type": "bool",
+    "input": "t",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"yes\"",
+    "type": "bool",
+    "input": "yes",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"Y\"",
+    "type": "bool",
+    "input": "Y",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"on\"",
+    "type": "bool",
+    "input": "on",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \" true \"",
+    "type": "bool",
+    "input": " true ",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"false\"",
+    "type": "bool",
+    "input": "false",
+    "expect": {
+      "value": false
+    }
+  },
+  {
+    "name": "bool: \"0\"",
+    "type": "bool",
+    "input": "0",
+    "expect": {
+      "value": false
+    }
+  },
+  {
+    "name": "bool: \"F\"",
+    "type": "bool",
+    "input": "F",
+    "expect": {
+      "value": false
+    }
+  },
+  {
+    "name": "bool: \"no\"",
+    "type": "bool",
+    "input": "no",
+    "expect": {
+      "value": false
+    }
+  },
+  {
+    "name": "bool: \"n\"",
+    "type": "bool",
+    "input": "n",
+    "expect": {
+      "value": false
+    }
+  },
+  {
+    "name": "bool: \"Off\"",
+    "type": "bool",
+    "input": "Off",
+    "expect": {
+      "value": false
+    }
+  },
+  {
+    "name": "bool: \"\"",
+    "type": "bool",
+    "input": "",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"2\"",
+    "type": "bool",
+    "input": "2",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"enabled\"",
+    "type": "bool",
+    "input": "enabled",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"truee\"",
+    "type": "bool",
+    "input": "truee",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"null\"",
+    "type": "bool",
+    "input": "null",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \"a,b,c\"",
+    "type": "list[str]",
+    "input": "a,b,c",
+    "expect": {
+      "value": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \" a , b \"",
+    "type": "list[str]",
+    "input": " a , b ",
+    "expect": {
+      "value": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \"\"",
+    "type": "list[str]",
+    "input": "",
+    "expect": {
+      "value": []
+    }
+  },
+  {
+    "name": "list[str]: \"   \"",
+    "type": "list[str]",
+    "input": "   ",
+    "expect": {
+      "value": []
+    }
+  },
+  {
+    "name": "list[str]: \"single\"",
+    "type": "list[str]",
+    "input": "single",
+    "expect": {
+      "value": [
+        "single"
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \"a,,b\"",
+    "type": "list[str]",
+    "input": "a,,b",
+    "expect": {
+      "value": [
+        "a",
+        "",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \"a,\"",
+    "type": "list[str]",
+    "input": "a,",
+    "expect": {
+      "value": [
+        "a",
+        ""
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \"[\\\"a\\\", \\\"b,c\\\"]\"",
+    "type": "list[str]",
+    "input": "[\"a\", \"b,c\"]",
+    "expect": {
+      "value": [
+        "a",
+        "b,c"
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \"[]\"",
+    "type": "list[str]",
+    "input": "[]",
+    "expect": {
+      "value": []
+    }
+  },
+  {
+    "name": "list[str]: \"[1]\"",
+    "type": "list[str]",
+    "input": "[1]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \"[\\\"a\\\"\"",
+    "type": "list[str]",
+    "input": "[\"a\"",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \"[null]\"",
+    "type": "list[str]",
+    "input": "[null]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \"[[\\\"a\\\"]]\"",
+    "type": "list[str]",
+    "input": "[[\"a\"]]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"1,2,3\"",
+    "type": "list[int]",
+    "input": "1,2,3",
+    "expect": {
+      "value": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "name": "list[int]: \"1, 2 ,3\"",
+    "type": "list[int]",
+    "input": "1, 2 ,3",
+    "expect": {
+      "value": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "name": "list[int]: \"[1, 2]\"",
+    "type": "list[int]",
+    "input": "[1, 2]",
+    "expect": {
+      "value": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "name": "list[int]: \"[\\\"1\\\", 2]\"",
+    "type": "list[int]",
+    "input": "[\"1\", 2]",
+    "expect": {
+      "value": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "name": "list[int]: \"1,,2\"",
+    "type": "list[int]",
+    "input": "1,,2",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"1,a\"",
+    "type": "list[int]",
+    "input": "1,a",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"[1.5]\"",
+    "type": "list[int]",
+    "input": "[1.5]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"[true]\"",
+    "type": "list[int]",
+    "input": "[true]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[float]: \"1.5,2\"",
+    "type": "list[float]",
+    "input": "1.5,2",
+    "expect": {
+      "value": [
+        1.5,
+        2.0
+      ]
+    }
+  },
+  {
+    "name": "list[float]: \"[1, 2.5]\"",
+    "type": "list[float]",
+    "input": "[1, 2.5]",
+    "expect": {
+      "value": [
+        1.0,
+        2.5
+      ]
+    }
+  },
+  {
+    "name": "list[float]: \"[\\\"x\\\"]\"",
+    "type": "list[float]",
+    "input": "[\"x\"]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[bool]: \"true,0,yes\"",
+    "type": "list[bool]",
+    "input": "true,0,yes",
+    "expect": {
+      "value": [
+        true,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "name": "list[bool]: \"[true, false]\"",
+    "type": "list[bool]",
+    "input": "[true, false]",
+    "expect": {
+      "value": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "name": "list[bool]: \"[1]\"",
+    "type": "list[bool]",
+    "input": "[1]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"{\\\"a\\\": [1, 2, {\\\"b\\\": null}]}\"",
+    "type": "json",
+    "input": "{\"a\": [1, 2, {\"b\": null}]}",
+    "expect": {
+      "value": {
+        "a": [
+          1,
+          2,
+          {
+            "b": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "json: \"[1,\\\"two\\\"]\"",
+    "type": "json",
+    "input": "[1,\"two\"]",
+    "expect": {
+      "value": [
+        1,
+        "two"
+      ]
+    }
+  },
+  {
+    "name": "json: \"\\\"text\\\"\"",
+    "type": "json",
+    "input": "\"text\"",
+    "expect": {
+      "value": "text"
+    }
+  },
+  {
+    "name": "json: \"12\"",
+    "type": "json",
+    "input": "12",
+    "expect": {
+      "value": 12
+    }
+  },
+  {
+    "name": "json: \"null\"",
+    "type": "json",
+    "input": "null",
+    "expect": {
+      "value": null
+    }
+  },
+  {
+    "name": "json: \" true \"",
+    "type": "json",
+    "input": " true ",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "json: \"\"",
+    "type": "json",
+    "input": "",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"{a:1}\"",
+    "type": "json",
+    "input": "{a:1}",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"{\\\"a\\\":1} x\"",
+    "type": "json",
+    "input": "{\"a\":1} x",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"NaN\"",
+    "type": "json",
+    "input": "NaN",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"text\"",
+    "type": "json",
+    "input": "text",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "str: \" a\\nb\\t\"",
+    "type": "str",
+    "input": " a\nb\t",
+    "expect": {
+      "value": " a\nb\t"
+    }
+  },
+  {
+    "name": "int: \"\\t\\r\\n5 \\r\\n\"",
+    "type": "int",
+    "input": "\t\r\n5 \r\n",
+    "expect": {
+      "value": 5
+    }
+  },
+  {
+    "name": "int: \"-0\"",
+    "type": "int",
+    "input": "-0",
+    "expect": {
+      "value": 0
+    }
+  },
+  {
+    "name": "int: \"+0\"",
+    "type": "int",
+    "input": "+0",
+    "expect": {
+      "value": 0
+    }
+  },
+  {
+    "name": "int: \"9223372036854775808\"",
+    "type": "int",
+    "input": "9223372036854775808",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"-9223372036854775809\"",
+    "type": "int",
+    "input": "-9223372036854775809",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"+-1\"",
+    "type": "int",
+    "input": "+-1",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"--1\"",
+    "type": "int",
+    "input": "--1",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"1 2\"",
+    "type": "int",
+    "input": "1 2",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \" 5\"",
+    "type": "int",
+    "input": " 5",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"5 \"",
+    "type": "int",
+    "input": "5 ",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"٥\"",
+    "type": "int",
+    "input": "٥",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"1.\"",
+    "type": "int",
+    "input": "1.",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"+\"",
+    "type": "int",
+    "input": "+",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"-\"",
+    "type": "int",
+    "input": "-",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"1e0\"",
+    "type": "int",
+    "input": "1e0",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "int: \"Infinity\"",
+    "type": "int",
+    "input": "Infinity",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"+.5e+1\"",
+    "type": "float",
+    "input": "+.5e+1",
+    "expect": {
+      "value": 5.0
+    }
+  },
+  {
+    "name": "float: \"1.e2\"",
+    "type": "float",
+    "input": "1.e2",
+    "expect": {
+      "value": 100.0
+    }
+  },
+  {
+    "name": "float: \"-1.25e-2\"",
+    "type": "float",
+    "input": "-1.25e-2",
+    "expect": {
+      "value": -0.0125
+    }
+  },
+  {
+    "name": "float: \"1e-400\"",
+    "type": "float",
+    "input": "1e-400",
+    "expect": {
+      "value": 0.0
+    }
+  },
+  {
+    "name": "float: \"0\"",
+    "type": "float",
+    "input": "0",
+    "expect": {
+      "value": 0.0
+    }
+  },
+  {
+    "name": "float: \"1.7976931348623157e308\"",
+    "type": "float",
+    "input": "1.7976931348623157e308",
+    "expect": {
+      "value": 1.7976931348623157e+308
+    }
+  },
+  {
+    "name": "float: \"\\n1.5\\t\"",
+    "type": "float",
+    "input": "\n1.5\t",
+    "expect": {
+      "value": 1.5
+    }
+  },
+  {
+    "name": "float: \"007.50\"",
+    "type": "float",
+    "input": "007.50",
+    "expect": {
+      "value": 7.5
+    }
+  },
+  {
+    "name": "float: \"e5\"",
+    "type": "float",
+    "input": "e5",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"1e+\"",
+    "type": "float",
+    "input": "1e+",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"1.5f\"",
+    "type": "float",
+    "input": "1.5f",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"+inf\"",
+    "type": "float",
+    "input": "+inf",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"NaN\"",
+    "type": "float",
+    "input": "NaN",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"Infinity\"",
+    "type": "float",
+    "input": "Infinity",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"1_0.5\"",
+    "type": "float",
+    "input": "1_0.5",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"1.2.3\"",
+    "type": "float",
+    "input": "1.2.3",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"+\"",
+    "type": "float",
+    "input": "+",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \" 1.5\"",
+    "type": "float",
+    "input": " 1.5",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"1 .5\"",
+    "type": "float",
+    "input": "1 .5",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "float: \"-1e999\"",
+    "type": "float",
+    "input": "-1e999",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"YES\"",
+    "type": "bool",
+    "input": "YES",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"\\tOn\\r\\n\"",
+    "type": "bool",
+    "input": "\tOn\r\n",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"T\"",
+    "type": "bool",
+    "input": "T",
+    "expect": {
+      "value": true
+    }
+  },
+  {
+    "name": "bool: \"NO\"",
+    "type": "bool",
+    "input": "NO",
+    "expect": {
+      "value": false
+    }
+  },
+  {
+    "name": "bool: \"N\"",
+    "type": "bool",
+    "input": "N",
+    "expect": {
+      "value": false
+    }
+  },
+  {
+    "name": "bool: \" off \"",
+    "type": "bool",
+    "input": " off ",
+    "expect": {
+      "value": false
+    }
+  },
+  {
+    "name": "bool: \"tru\"",
+    "type": "bool",
+    "input": "tru",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"oui\"",
+    "type": "bool",
+    "input": "oui",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \" true\"",
+    "type": "bool",
+    "input": " true",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"true \"",
+    "type": "bool",
+    "input": "true ",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"t rue\"",
+    "type": "bool",
+    "input": "t rue",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"01\"",
+    "type": "bool",
+    "input": "01",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"-1\"",
+    "type": "bool",
+    "input": "-1",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "bool: \"\\\"true\\\"\"",
+    "type": "bool",
+    "input": "\"true\"",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \",\"",
+    "type": "list[str]",
+    "input": ",",
+    "expect": {
+      "value": [
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \" [\\\"a\\\"] \"",
+    "type": "list[str]",
+    "input": " [\"a\"] ",
+    "expect": {
+      "value": [
+        "a"
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \"[\\\" a \\\", \\\"\\\"]\"",
+    "type": "list[str]",
+    "input": "[\" a \", \"\"]",
+    "expect": {
+      "value": [
+        " a ",
+        ""
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \"{\\\"a\\\": 1}\"",
+    "type": "list[str]",
+    "input": "{\"a\": 1}",
+    "expect": {
+      "value": [
+        "{\"a\": 1}"
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \"a b , c\\td\"",
+    "type": "list[str]",
+    "input": "a b , c\td",
+    "expect": {
+      "value": [
+        "a b",
+        "c\td"
+      ]
+    }
+  },
+  {
+    "name": "list[str]: \"[\\\"a\\\"] x\"",
+    "type": "list[str]",
+    "input": "[\"a\"] x",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \"[\"",
+    "type": "list[str]",
+    "input": "[",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \"[\\\"a\\\", 1]\"",
+    "type": "list[str]",
+    "input": "[\"a\", 1]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \"[true]\"",
+    "type": "list[str]",
+    "input": "[true]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \"[{}]\"",
+    "type": "list[str]",
+    "input": "[{}]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \"[\\\"a\\\",]\"",
+    "type": "list[str]",
+    "input": "[\"a\",]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[str]: \"x[1]\"",
+    "type": "list[str]",
+    "input": "x[1]",
+    "expect": {
+      "value": [
+        "x[1]"
+      ]
+    }
+  },
+  {
+    "name": "list[int]: \" 1 ,\\t2\\n\"",
+    "type": "list[int]",
+    "input": " 1 ,\t2\n",
+    "expect": {
+      "value": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "name": "list[int]: \"7\"",
+    "type": "list[int]",
+    "input": "7",
+    "expect": {
+      "value": [
+        7
+      ]
+    }
+  },
+  {
+    "name": "list[int]: \"[]\"",
+    "type": "list[int]",
+    "input": "[]",
+    "expect": {
+      "value": []
+    }
+  },
+  {
+    "name": "list[int]: \"[\\\"1\\\", \\\" 2 \\\"]\"",
+    "type": "list[int]",
+    "input": "[\"1\", \" 2 \"]",
+    "expect": {
+      "value": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "name": "list[int]: \"[1.0, 1e2, -0]\"",
+    "type": "list[int]",
+    "input": "[1.0, 1e2, -0]",
+    "expect": {
+      "value": [
+        1,
+        100,
+        0
+      ]
+    }
+  },
+  {
+    "name": "list[int]: \"[-9007199254740991]\"",
+    "type": "list[int]",
+    "input": "[-9007199254740991]",
+    "expect": {
+      "value": [
+        -9007199254740991
+      ]
+    }
+  },
+  {
+    "name": "list[int]: \"[\\\"1.0\\\"]\"",
+    "type": "list[int]",
+    "input": "[\"1.0\"]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"[1e30]\"",
+    "type": "list[int]",
+    "input": "[1e30]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"[1e999]\"",
+    "type": "list[int]",
+    "input": "[1e999]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"[99999999999999999999]\"",
+    "type": "list[int]",
+    "input": "[99999999999999999999]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"[null]\"",
+    "type": "list[int]",
+    "input": "[null]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"[\\\"\\\"]\"",
+    "type": "list[int]",
+    "input": "[\"\"]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"1,\"",
+    "type": "list[int]",
+    "input": "1,",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"[1] ,2\"",
+    "type": "list[int]",
+    "input": "[1] ,2",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[int]: \"1;2\"",
+    "type": "list[int]",
+    "input": "1;2",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[float]: \"1e3, .5\"",
+    "type": "list[float]",
+    "input": "1e3, .5",
+    "expect": {
+      "value": [
+        1000.0,
+        0.5
+      ]
+    }
+  },
+  {
+    "name": "list[float]: \"[\\\"1.5\\\", 2, -0.5e1]\"",
+    "type": "list[float]",
+    "input": "[\"1.5\", 2, -0.5e1]",
+    "expect": {
+      "value": [
+        1.5,
+        2.0,
+        -5.0
+      ]
+    }
+  },
+  {
+    "name": "list[float]: \"[1e999]\"",
+    "type": "list[float]",
+    "input": "[1e999]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[float]: \"[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]\"",
+    "type": "list[float]",
+    "input": "[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[float]: \"[true]\"",
+    "type": "list[float]",
+    "input": "[true]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[float]: \"[\\\"nan\\\"]\"",
+    "type": "list[float]",
+    "input": "[\"nan\"]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[float]: \"1.5,,2\"",
+    "type": "list[float]",
+    "input": "1.5,,2",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[float]: \"[NaN]\"",
+    "type": "list[float]",
+    "input": "[NaN]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[bool]: \"[\\\"yes\\\", false, \\\"OFF\\\"]\"",
+    "type": "list[bool]",
+    "input": "[\"yes\", false, \"OFF\"]",
+    "expect": {
+      "value": [
+        true,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "name": "list[bool]: \"t, F ,On\"",
+    "type": "list[bool]",
+    "input": "t, F ,On",
+    "expect": {
+      "value": [
+        true,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "name": "list[bool]: \"[0]\"",
+    "type": "list[bool]",
+    "input": "[0]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[bool]: \"[\\\"maybe\\\"]\"",
+    "type": "list[bool]",
+    "input": "[\"maybe\"]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[bool]: \"true,\"",
+    "type": "list[bool]",
+    "input": "true,",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "list[bool]: \"[null]\"",
+    "type": "list[bool]",
+    "input": "[null]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"1.5e3\"",
+    "type": "json",
+    "input": "1.5e3",
+    "expect": {
+      "value": 1500.0
+    }
+  },
+  {
+    "name": "json: \"\\n {\\\"a\\\": \\\"\\\\u00e9\\\\n\\\"}\\t\"",
+    "type": "json",
+    "input": "\n {\"a\": \"\\u00e9\\n\"}\t",
+    "expect": {
+      "value": {
+        "a": "é\n"
+      }
+    }
+  },
+  {
+    "name": "json: \"[]\"",
+    "type": "json",
+    "input": "[]",
+    "expect": {
+      "value": []
+    }
+  },
+  {
+    "name": "json: \"{}\"",
+    "type": "json",
+    "input": "{}",
+    "expect": {
+      "value": {}
+    }
+  },
+  {
+    "name": "json: \"false\"",
+    "type": "json",
+    "input": "false",
+    "expect": {
+      "value": false
+    }
+  },
+  {
+    "name": "json: \"-0.5\"",
+    "type": "json",
+    "input": "-0.5",
+    "expect": {
+      "value": -0.5
+    }
+  },
+  {
+    "name": "json: \"\\\"\\\"\"",
+    "type": "json",
+    "input": "\"\"",
+    "expect": {
+      "value": ""
+    }
+  },
+  {
+    "name": "json: \"[1, 2,]\"",
+    "type": "json",
+    "input": "[1, 2,]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"'a'\"",
+    "type": "json",
+    "input": "'a'",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"01\"",
+    "type": "json",
+    "input": "01",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"Infinity\"",
+    "type": "json",
+    "input": "Infinity",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"-Infinity\"",
+    "type": "json",
+    "input": "-Infinity",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"1e999\"",
+    "type": "json",
+    "input": "1e999",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]\"",
+    "type": "json",
+    "input": "[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \" {}\"",
+    "type": "json",
+    "input": " {}",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"{\\\"a\\\": NaN}\"",
+    "type": "json",
+    "input": "{\"a\": NaN}",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"{\\\"a\\\": 1,}\"",
+    "type": "json",
+    "input": "{\"a\": 1,}",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"+1\"",
+    "type": "json",
+    "input": "+1",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \".5\"",
+    "type": "json",
+    "input": ".5",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"nul\"",
+    "type": "json",
+    "input": "nul",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"\\\"a\"",
+    "type": "json",
+    "input": "\"a",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"{} {}\"",
+    "type": "json",
+    "input": "{} {}",
+    "expect": {
+      "error": "invalid"
+    }
+  },
+  {
+    "name": "json: \"\\\"tab\\there\\\"\"",
+    "type": "json",
+    "input": "\"tab\there\"",
+    "expect": {
+      "error": "invalid"
+    }
+  }
+]

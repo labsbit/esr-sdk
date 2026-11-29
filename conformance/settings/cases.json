@@ -1,0 +1,3652 @@
+[
+  {
+    "name": "values come from the agent and are coerced",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://server/db",
+        "debug": true,
+        "workers": 8
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "defaults fill what no source has",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://server/db",
+        "debug": false,
+        "workers": 2
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "values the code does not declare are ignored",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "UNUSED",
+            "value": "x",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://server/db",
+        "debug": true,
+        "workers": 8
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "a missing required field fails and is named",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [
+          "DATABASE_URL"
+        ],
+        "invalid": []
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "all problems are reported together, sorted",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "zeta",
+          "type": "str"
+        },
+        {
+          "name": "alpha",
+          "type": "str"
+        },
+        {
+          "name": "workers",
+          "type": "int"
+        },
+        {
+          "name": "debug",
+          "type": "bool"
+        },
+        {
+          "name": "ratio",
+          "type": "float",
+          "default": 0.5
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DEBUG",
+            "value": "maybe",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "RATIO",
+            "value": "0.75",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "many",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [
+          "ALPHA",
+          "ZETA"
+        ],
+        "invalid": [
+          "DEBUG",
+          "WORKERS"
+        ]
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": ".env overrides a config value without warning",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DEBUG=false\nWORKERS=1\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://server/db",
+        "debug": false,
+        "workers": 1
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": ".env overriding a secret is allowed, warned about and reported by name",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=postgres://localhost/dev\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://localhost/dev",
+        "debug": true,
+        "workers": 8
+      },
+      "secret_overrides": [
+        "DATABASE_URL"
+      ],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": ".env repeating the server's secret value is not an override",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=postgres://server/db\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://server/db",
+        "debug": true,
+        "workers": 8
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": ".env supplies a field the server does not have",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=sqlite://\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "sqlite://",
+        "debug": false,
+        "workers": 2
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "an empty .env value is a value",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "",
+        "debug": true,
+        "workers": 8
+      },
+      "secret_overrides": [
+        "DATABASE_URL"
+      ],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "an invalid override fails even though the server value is fine",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "WORKERS=lots\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [],
+        "invalid": [
+          "WORKERS"
+        ]
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "the process environment beats .env and the agent",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "WORKERS": "16"
+    },
+    "dotenv": "WORKERS=1\nDEBUG=false\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://server/db",
+        "debug": false,
+        "workers": 16
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "an environment variable overriding a secret is reported too",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "DATABASE_URL": "postgres://elsewhere/db"
+    },
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://elsewhere/db",
+        "debug": true,
+        "workers": 8
+      },
+      "secret_overrides": [
+        "DATABASE_URL"
+      ],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "run mode: injected variables equal the agent's values, so nothing is reported",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "DATABASE_URL": "postgres://server/db",
+      "DEBUG": "true",
+      "ESR_AGENT_SOCK": "/tmp/esr-run.sock"
+    },
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": true
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": true
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://server/db",
+        "debug": true,
+        "workers": 2
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "provider variables are delivered like any value",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "openai_api_key",
+          "type": "str"
+        },
+        {
+          "name": "openai_base_url",
+          "type": "str"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "esrp_abc.def",
+            "kind": "provider_token",
+            "env_inject": true,
+            "provider": "openai"
+          },
+          {
+            "name": "OPENAI_BASE_URL",
+            "value": "https://proxy.example/openai/v1",
+            "kind": "provider_base_url",
+            "env_inject": true,
+            "provider": "openai"
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "openai_api_key": "esrp_abc.def",
+        "openai_base_url": "https://proxy.example/openai/v1"
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "overriding a proxy token with a real key is reported like a secret; the base URL is not",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "openai_api_key",
+          "type": "str"
+        },
+        {
+          "name": "openai_base_url",
+          "type": "str"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "OPENAI_API_KEY=sk-real\nOPENAI_BASE_URL=https://api.openai.com/v1\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "esrp_abc.def",
+            "kind": "provider_token",
+            "env_inject": true,
+            "provider": "openai"
+          },
+          {
+            "name": "OPENAI_BASE_URL",
+            "value": "https://proxy.example/openai/v1",
+            "kind": "provider_base_url",
+            "env_inject": true,
+            "provider": "openai"
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "openai_api_key": "sk-real",
+        "openai_base_url": "https://api.openai.com/v1"
+      },
+      "secret_overrides": [
+        "OPENAI_API_KEY"
+      ],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "field names map to variable names; an explicit variable wins",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "databaseUrl",
+          "type": "str"
+        },
+        {
+          "name": "HTTPPort",
+          "type": "int"
+        },
+        {
+          "name": "token",
+          "type": "str",
+          "variable": "SERVICE_TOKEN"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "x",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "HTTP_PORT",
+            "value": "8080",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "SERVICE_TOKEN",
+            "value": "t",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "TOKEN",
+            "value": "wrong",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "databaseUrl": "x",
+        "HTTPPort": 8080,
+        "token": "t"
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "lists and JSON",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "hosts",
+          "type": "list[str]"
+        },
+        {
+          "name": "ports",
+          "type": "list[int]"
+        },
+        {
+          "name": "flags",
+          "type": "json"
+        },
+        {
+          "name": "empty",
+          "type": "list[str]"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "EMPTY",
+            "value": "",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "FLAGS",
+            "value": "{\"beta\": true}",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "HOSTS",
+            "value": "a.example, b.example",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "PORTS",
+            "value": "[80, 443]",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "hosts": [
+          "a.example",
+          "b.example"
+        ],
+        "ports": [
+          80,
+          443
+        ],
+        "flags": {
+          "beta": true
+        },
+        "empty": []
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "agent not running",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=sqlite://\n",
+    "agent": null,
+    "expect": {
+      "error": {
+        "code": "agent_unavailable"
+      },
+      "agent_requests": 0
+    }
+  },
+  {
+    "name": "not signed in fails even if .env has everything",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=sqlite://\n",
+    "agent": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "not_signed_in",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "not_signed_in"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "expired session is reported as not signed in",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "session_expired",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "not_signed_in"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "no access to the project or environment",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "forbidden",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "forbidden"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "unknown project or version",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "not_found"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "deployment token is for another version",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "version_mismatch",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "version_mismatch"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "control plane unreachable",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "server_unreachable",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "server_unreachable"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "unexpected agent answer",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 500,
+      "body": {
+        "error": {
+          "code": "internal",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "offline mode never contacts the agent",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "ESR_OFFLINE": "1",
+      "DEBUG": "yes"
+    },
+    "dotenv": "DATABASE_URL=sqlite://\n",
+    "agent": null,
+    "expect": {
+      "values": {
+        "database_url": "sqlite://",
+        "debug": true,
+        "workers": 2
+      },
+      "secret_overrides": [],
+      "agent_requests": 0
+    }
+  },
+  {
+    "name": "offline mode still requires required fields",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "ESR_OFFLINE": "1"
+    },
+    "dotenv": null,
+    "agent": null,
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [
+          "DATABASE_URL"
+        ],
+        "invalid": []
+      },
+      "agent_requests": 0
+    }
+  },
+  {
+    "name": "ESR_OFFLINE must be exactly 1",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "ESR_OFFLINE": "true"
+    },
+    "dotenv": "DATABASE_URL=sqlite://\n",
+    "agent": null,
+    "expect": {
+      "error": {
+        "code": "agent_unavailable"
+      },
+      "agent_requests": 0
+    }
+  },
+  {
+    "name": "offline mode ignores a running agent",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "ESR_OFFLINE": "1",
+      "DATABASE_URL": "sqlite://"
+    },
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "sqlite://",
+        "debug": false,
+        "workers": 2
+      },
+      "secret_overrides": [],
+      "agent_requests": 0
+    }
+  },
+  {
+    "name": "an empty ESR_OFFLINE is not offline",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "ESR_OFFLINE": ""
+    },
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://server/db",
+        "debug": true,
+        "workers": 8
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "an empty environment variable is a value and overrides a secret",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "DATABASE_URL": ""
+    },
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "",
+        "debug": true,
+        "workers": 8
+      },
+      "secret_overrides": [
+        "DATABASE_URL"
+      ],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "an empty value cannot be coerced to int or bool",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "DEBUG": ""
+    },
+    "dotenv": "WORKERS=\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [],
+        "invalid": [
+          "DEBUG",
+          "WORKERS"
+        ]
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "an empty agent value is a value and beats the default",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "greeting",
+          "type": "str",
+          "default": "hello"
+        },
+        {
+          "name": "hosts",
+          "type": "list[str]",
+          "default": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "GREETING",
+            "value": "",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "HOSTS",
+            "value": "",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "greeting": "",
+        "hosts": []
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "variable lookups are case-sensitive",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "database_url": "wrong",
+      "workers": "64"
+    },
+    "dotenv": "Database_Url=wrong\nWORKERS=3\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "Debug",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "database_url",
+            "value": "wrong",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [
+          "DATABASE_URL"
+        ],
+        "invalid": []
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "defaults are used as declared, not coerced",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "note",
+          "type": "str",
+          "default": null
+        },
+        {
+          "name": "hosts",
+          "type": "list[str]",
+          "default": []
+        },
+        {
+          "name": "flags",
+          "type": "json",
+          "default": {
+            "beta": false,
+            "limits": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "name": "ratio",
+          "type": "float",
+          "default": 0.5
+        },
+        {
+          "name": "ports",
+          "type": "list[int]",
+          "default": [
+            80,
+            443
+          ]
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": " padded "
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "note": null,
+        "hosts": [],
+        "flags": {
+          "beta": false,
+          "limits": [
+            1,
+            2
+          ]
+        },
+        "ratio": 0.5,
+        "ports": [
+          80,
+          443
+        ],
+        "name": " padded "
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "every type from every source",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "name",
+          "type": "str"
+        },
+        {
+          "name": "port",
+          "type": "int"
+        },
+        {
+          "name": "ratio",
+          "type": "float"
+        },
+        {
+          "name": "debug",
+          "type": "bool"
+        },
+        {
+          "name": "hosts",
+          "type": "list[str]"
+        },
+        {
+          "name": "ports",
+          "type": "list[int]"
+        },
+        {
+          "name": "weights",
+          "type": "list[float]"
+        },
+        {
+          "name": "switches",
+          "type": "list[bool]"
+        },
+        {
+          "name": "flags",
+          "type": "json"
+        }
+      ]
+    },
+    "environ": {
+      "DEBUG": " Yes ",
+      "PORT": " 9090\n"
+    },
+    "dotenv": "PORT=8080\nRATIO=\"2.5e-1\"\nPORTS='[1, \"2\"]'\nWEIGHTS=1, .5 # comment\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "FLAGS",
+            "value": "[1, {\"a\": null}]",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "HOSTS",
+            "value": "[\"a\", \"b\"]",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "NAME",
+            "value": " from agent ",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "PORT",
+            "value": "1",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "RATIO",
+            "value": "0.5",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "SWITCHES",
+            "value": "on,off",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "name": " from agent ",
+        "port": 9090,
+        "ratio": 0.25,
+        "debug": true,
+        "hosts": [
+          "a",
+          "b"
+        ],
+        "ports": [
+          1,
+          2
+        ],
+        "weights": [
+          1.0,
+          0.5
+        ],
+        "switches": [
+          true,
+          false
+        ],
+        "flags": [
+          1,
+          {
+            "a": null
+          }
+        ]
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "an explicit variable name is used as given, also for the override report",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "token",
+          "type": "str",
+          "variable": "service.token-V2"
+        },
+        {
+          "name": "apiKey",
+          "type": "str",
+          "variable": "lower_case_key"
+        }
+      ]
+    },
+    "environ": {
+      "service.token-V2": "local"
+    },
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "API_KEY",
+            "value": "wrong",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "TOKEN",
+            "value": "wrong",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "lower_case_key",
+            "value": "server",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "service.token-V2",
+            "value": "server",
+            "kind": "secret",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "token": "local",
+        "apiKey": "server"
+      },
+      "secret_overrides": [
+        "service.token-V2"
+      ],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "secret overrides from both sources are reported together, sorted",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "zulu",
+          "type": "str"
+        },
+        {
+          "name": "alpha",
+          "type": "str"
+        },
+        {
+          "name": "mike",
+          "type": "str"
+        },
+        {
+          "name": "kilo",
+          "type": "str"
+        },
+        {
+          "name": "openai_api_key",
+          "type": "str"
+        }
+      ]
+    },
+    "environ": {
+      "ALPHA": "local",
+      "OPENAI_API_KEY": "sk-real"
+    },
+    "dotenv": "ZULU=local\nMIKE=s3\nKILO=local\nALPHA=ignored\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "ALPHA",
+            "value": "s2",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "KILO",
+            "value": "c",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "MIKE",
+            "value": "s3",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "OPENAI_API_KEY",
+            "value": "esrp_abc.def",
+            "kind": "provider_token",
+            "env_inject": true,
+            "provider": "openai"
+          },
+          {
+            "name": "ZULU",
+            "value": "s1",
+            "kind": "secret",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "zulu": "local",
+        "alpha": "local",
+        "mike": "s3",
+        "kilo": "local",
+        "openai_api_key": "sk-real"
+      },
+      "secret_overrides": [
+        "ALPHA",
+        "OPENAI_API_KEY",
+        "ZULU"
+      ],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "the environment hiding a .env override: only the effective source counts",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {
+      "DATABASE_URL": "postgres://server/db"
+    },
+    "dotenv": "DATABASE_URL=postgres://localhost/dev\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://server/db",
+        "debug": true,
+        "workers": 8
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "two fields on one variable are reported once",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "dsn",
+          "type": "str",
+          "variable": "DATABASE_URL"
+        },
+        {
+          "name": "port",
+          "type": "int"
+        },
+        {
+          "name": "port_text",
+          "type": "str",
+          "variable": "PORT"
+        },
+        {
+          "name": "a",
+          "type": "str",
+          "variable": "GONE"
+        },
+        {
+          "name": "b",
+          "type": "int",
+          "variable": "GONE"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=local\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "server",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "PORT",
+            "value": "80",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [
+          "GONE"
+        ],
+        "invalid": []
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "two fields on one variable, both present",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "dsn",
+          "type": "str",
+          "variable": "DATABASE_URL"
+        },
+        {
+          "name": "port",
+          "type": "int"
+        },
+        {
+          "name": "port_text",
+          "type": "str",
+          "variable": "PORT"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=local\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "server",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "PORT",
+            "value": "80",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "local",
+        "dsn": "local",
+        "port": 80,
+        "port_text": "80"
+      },
+      "secret_overrides": [
+        "DATABASE_URL"
+      ],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "two fields on one variable, one of them invalid",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "port",
+          "type": "int"
+        },
+        {
+          "name": "port_text",
+          "type": "str",
+          "variable": "PORT"
+        },
+        {
+          "name": "port_flag",
+          "type": "bool",
+          "variable": "PORT"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "PORT",
+            "value": "eighty",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [],
+        "invalid": [
+          "PORT"
+        ]
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "a secret override is not reported when loading fails",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=local\nWORKERS=many\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [],
+        "invalid": [
+          "WORKERS"
+        ]
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "a user-specific secret the user has not set is missing",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "stripe_key",
+          "type": "str"
+        },
+        {
+          "name": "sentry_dsn",
+          "type": "str",
+          "default": ""
+        },
+        {
+          "name": "other",
+          "type": "str"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": [
+          "NOT_DECLARED",
+          "SENTRY_DSN",
+          "STRIPE_KEY"
+        ]
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [
+          "OTHER",
+          "STRIPE_KEY"
+        ],
+        "invalid": []
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "a missing user-specific secret can be supplied by .env",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "stripe_key",
+          "type": "str"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "STRIPE_KEY=sk_test\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [],
+        "missing_user_values": [
+          "STRIPE_KEY"
+        ]
+      }
+    },
+    "expect": {
+      "values": {
+        "stripe_key": "sk_test"
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "cached deployment config: secrets are absent, so a required secret fails",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "production",
+        "values": [
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": [],
+        "cached": true
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "invalid_settings",
+        "missing": [
+          "DATABASE_URL"
+        ],
+        "invalid": []
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "cached deployment config is enough when only config is declared",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "debug",
+          "type": "bool"
+        },
+        {
+          "name": "workers",
+          "type": "int"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "production",
+        "values": [
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": [],
+        "cached": true
+      }
+    },
+    "expect": {
+      "values": {
+        "debug": true,
+        "workers": 8
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "an unknown value kind is delivered and never counts as a secret",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=y\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "x",
+            "kind": "future_kind",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "another_kind",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "y",
+        "debug": true,
+        "workers": 2
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "no declared fields still asks the agent",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": []
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {},
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "no declared fields still fail without an agent",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": []
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": null,
+    "expect": {
+      "error": {
+        "code": "agent_unavailable"
+      },
+      "agent_requests": 0
+    }
+  },
+  {
+    "name": "project and version are sent as declared",
+    "declaration": {
+      "project": "web-shop_2",
+      "version": "release/2026.11",
+      "fields": [
+        {
+          "name": "debug",
+          "type": "bool"
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "debug": true
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "invalid .env lines are skipped, the rest is used",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "this is not valid\nWORKERS=4\nDEBUG=\"false\nDATABASE_URL = 'postgres://localhost/dev' # mine\n",
+    "agent": {
+      "status": 200,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "postgres://localhost/dev",
+        "debug": true,
+        "workers": 4
+      },
+      "secret_overrides": [
+        "DATABASE_URL"
+      ],
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "link token rejected",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "invalid_link_token",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "bad request is an agent error",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "bad_request",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "the code decides, not the status",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 500,
+      "body": {
+        "error": {
+          "code": "forbidden",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "forbidden"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "error answer without an envelope",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 502,
+      "body": {}
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "error answer that is not an object",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 502,
+      "body": "Bad Gateway"
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "error answer with a malformed envelope",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 403,
+      "body": {
+        "error": "forbidden"
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "error answer with a non-string code",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": 403
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "an error envelope with status 200 is malformed",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "error": {
+          "code": "not_signed_in",
+          "message": "…"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "success status other than 200 is an agent error",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 201,
+      "body": {
+        "project": "shop",
+        "version": "main",
+        "environment": "development",
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "postgres://server/db",
+            "kind": "secret",
+            "env_inject": false
+          },
+          {
+            "name": "DEBUG",
+            "value": "true",
+            "kind": "config",
+            "env_inject": false
+          },
+          {
+            "name": "WORKERS",
+            "value": "8",
+            "kind": "config",
+            "env_inject": false
+          }
+        ],
+        "missing_user_values": []
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "malformed answer: not an object",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": "DATABASE_URL=sqlite://\n",
+    "agent": {
+      "status": 200,
+      "body": [
+        1,
+        2
+      ]
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "malformed answer: values is not an array",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "values": {
+          "DEBUG": "true"
+        }
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "malformed answer: a value is not a string",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "values": [
+          {
+            "name": "WORKERS",
+            "value": 8,
+            "kind": "config"
+          }
+        ]
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "malformed answer: a value without kind",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "x"
+          }
+        ]
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "malformed answer: missing_user_values is not an array of strings",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "values": [],
+        "missing_user_values": [
+          1
+        ]
+      }
+    },
+    "expect": {
+      "error": {
+        "code": "agent_error"
+      },
+      "agent_requests": 1
+    }
+  },
+  {
+    "name": "a minimal answer is enough",
+    "declaration": {
+      "project": "shop",
+      "version": "main",
+      "fields": [
+        {
+          "name": "database_url",
+          "type": "str"
+        },
+        {
+          "name": "debug",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "name": "workers",
+          "type": "int",
+          "default": 2
+        }
+      ]
+    },
+    "environ": {},
+    "dotenv": null,
+    "agent": {
+      "status": 200,
+      "body": {
+        "values": [
+          {
+            "name": "DATABASE_URL",
+            "value": "x",
+            "kind": "secret"
+          }
+        ],
+        "missing_user_values": null
+      }
+    },
+    "expect": {
+      "values": {
+        "database_url": "x",
+        "debug": false,
+        "workers": 2
+      },
+      "secret_overrides": [],
+      "agent_requests": 1
+    }
+  }
+]

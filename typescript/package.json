@@ -1,0 +1,38 @@
+{
+  "name": "@labsbit/esr",
+  "version": "1.0.0",
+  "description": "env-plane settings: typed configuration and secrets from the local esr agent",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/labsbit/esr-sdk.git",
+    "directory": "typescript"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p test/tsconfig.json",
+    "test": "npm run build && npm run typecheck && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

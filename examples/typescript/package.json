@@ -1,0 +1,11 @@
+{
+  "name": "esr-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node app.mjs"
+  },
+  "dependencies": {
+    "@labsbit/esr": "file:../../typescript"
+  }
+}

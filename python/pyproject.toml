@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "esr-client-sdk"
-version = "1.0.0"
+version = "1.0.1"
 description = "env-plane settings: typed configuration and secrets from the local esr agent"
 readme = "README.md"
 requires-python = ">=3.10"

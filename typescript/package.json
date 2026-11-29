@@ -1,6 +1,6 @@
 {
   "name": "@labsbit/esr",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "env-plane settings: typed configuration and secrets from the local esr agent",
   "repository": {
     "type": "git",

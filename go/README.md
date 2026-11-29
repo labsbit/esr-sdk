@@ -9,7 +9,7 @@ Its own module, no dependencies.
 ## Install
 
 ```
-go get github.com/labsbit/esr-sdk/go@v1.0.0
+go get github.com/labsbit/esr-sdk/go@latest
 ```
 
 ## Coding agents
